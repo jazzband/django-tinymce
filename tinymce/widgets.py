@@ -43,8 +43,7 @@ class TinyMCE(forms.Textarea):
 
     def __init__(self, content_language=None, attrs=None, mce_attrs=None):
         super().__init__(attrs)
-        mce_attrs = mce_attrs or {}
-        self.mce_attrs = mce_attrs
+        self.mce_attrs = dict(mce_attrs) if mce_attrs else {}
         self.mce_attrs["strict_loading_mode"] = 1
         self.content_language = content_language
 

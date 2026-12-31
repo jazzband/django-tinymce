@@ -88,6 +88,14 @@ class TestWidgets(SimpleTestCase):
             config = widget.get_mce_config(attrs={"id": "id"})
             self.assertEqual(config["language"], "ru")
 
+    def test_mce_attrs_not_mutated(self):
+        mce_attrs = {"language": "ru"}
+        widget = TinyMCE(mce_attrs=mce_attrs)
+        self.assertEqual(mce_attrs, {"language": "ru"})
+        mce_attrs["language"] = "de"
+        self.assertEqual(widget.mce_attrs["language"], "ru")
+        self.assertEqual(widget.mce_attrs["strict_loading_mode"], 1)
+
     def test_tinymce_widget(self):
         widget = TinyMCE()
         html = widget.render("foobar", "lorem ipsum", attrs={"id": "id_foobar"})
